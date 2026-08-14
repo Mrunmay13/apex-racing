@@ -1,0 +1,2046 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050505;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 90px;
+
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 10;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.65),
+        transparent
+    );
+}
+
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-mark {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e10600;
+
+    font-size: 23px;
+
+    transform: skew(-12deg);
+}
+
+.logo-text {
+    font-size: 25px;
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    position: relative;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -9px;
+
+    width: 0;
+    height: 2px;
+
+    background: #e10600;
+
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* Navbar button */
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-button span {
+    font-size: 16px;
+}
+
+.nav-button:hover {
+    background: #e10600;
+    border-color: #e10600;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background-image: url("../images/hero-car.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Dark gradient over image */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.88) 0%,
+            rgba(0, 0, 0, 0.58) 38%,
+            rgba(0, 0, 0, 0.20) 75%,
+            rgba(0, 0, 0, 0.30) 100%
+        );
+
+    z-index: 1;
+}
+
+
+/* Bottom gradient */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 220px;
+
+    background: linear-gradient(
+        to top,
+        #050505,
+        transparent
+    );
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(700px, 90%);
+
+    margin-left: 10%;
+
+    padding-top: 60px;
+
+    animation: heroEnter 1s ease forwards;
+}
+
+.hero-label {
+    margin-bottom: 20px;
+
+    color: #e10600;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: clamp(70px, 9vw, 150px);
+
+    line-height: 0.82;
+
+    font-weight: 900;
+
+    letter-spacing: -3px;
+
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1.5px #ffffff;
+}
+
+.hero-description {
+    max-width: 480px;
+
+    margin-top: 32px;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 38px;
+}
+
+.primary-button,
+.secondary-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    min-height: 52px;
+
+    padding: 0 25px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    background: #e10600;
+}
+
+.primary-button span {
+    font-size: 17px;
+}
+
+.primary-button:hover {
+    background: #ff180f;
+
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    color: #ffffff;
+}
+
+.secondary-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+
+    border-color: #ffffff;
+}
+
+
+/* =========================================
+   HERO BOTTOM
+========================================= */
+
+.hero-bottom {
+    position: absolute;
+
+    left: 5%;
+    bottom: 45px;
+
+    width: 90%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 4;
+}
+
+
+/* Scroll indicator */
+
+.scroll-indicator {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.scroll-line {
+    width: 45px;
+    height: 1px;
+
+    background: #e10600;
+}
+
+
+/* Season */
+
+.hero-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #e10600;
+
+    box-shadow: 0 0 12px #e10600;
+
+    animation: pulse 1.8s infinite;
+}
+
+
+/* =========================================
+   VERTICAL TEXT
+========================================= */
+
+.vertical-text {
+    position: absolute;
+
+    right: 25px;
+    top: 50%;
+
+    z-index: 4;
+
+    transform: rotate(90deg) translateX(50%);
+
+    transform-origin: right center;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255, 255, 255, 0.4);
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes heroEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes pulse {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .navbar {
+        padding: 0 6%;
+    }
+
+    .hero-content {
+        margin-left: 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 14vw, 110px);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 75px;
+    }
+
+    .nav-button {
+        padding: 10px 13px;
+
+        font-size: 9px;
+    }
+
+    .logo-text {
+        font-size: 21px;
+    }
+
+    .logo-mark {
+        width: 32px;
+        height: 32px;
+
+        font-size: 19px;
+    }
+
+    .hero {
+        background-position: 65% center;
+    }
+
+    .hero-content {
+        width: 88%;
+        margin-left: 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(60px, 17vw, 90px);
+
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+
+        max-width: 350px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .vertical-text {
+        display: none;
+    }
+
+    .hero-bottom {
+        bottom: 25px;
+    }
+
+}/* =========================================
+   THE MACHINE
+========================================= */
+
+.machine {
+    position: relative;
+
+    padding: 140px 7% 120px;
+
+    background: #050505;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MACHINE HEADER
+========================================= */
+
+.machine-header {
+    display: grid;
+
+    grid-template-columns: 1.3fr 0.7fr;
+
+    gap: 80px;
+
+    align-items: end;
+
+    margin-bottom: 70px;
+}
+
+.section-label {
+    margin-bottom: 18px;
+
+    color: #e10600;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.machine-header h2 {
+    max-width: 800px;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: clamp(60px, 8vw, 120px);
+
+    line-height: 0.82;
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+}
+
+.machine-header h2 span {
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+.machine-intro {
+    max-width: 400px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   MACHINE VISUAL
+========================================= */
+
+.machine-visual {
+    position: relative;
+
+    width: 100%;
+
+    height: 600px;
+
+    overflow: hidden;
+
+    background: #0b0b0b;
+}
+
+.machine-visual img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    filter: grayscale(25%);
+
+    transition: transform 0.8s ease;
+}
+
+.machine-visual:hover img {
+    transform: scale(1.04);
+}
+
+.machine-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0.05) 65%,
+            rgba(0, 0, 0, 0.45)
+        );
+
+    pointer-events: none;
+}
+
+
+/* Machine model label */
+
+.machine-model {
+    position: absolute;
+
+    left: 40px;
+    bottom: 35px;
+
+    z-index: 2;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 60px;
+
+    font-weight: 800;
+
+    line-height: 0.8;
+
+    letter-spacing: 2px;
+}
+
+.machine-model span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #e10600;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+}
+
+
+/* Large number */
+
+.machine-number {
+    position: absolute;
+
+    right: 35px;
+    top: 25px;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 150px;
+
+    font-weight: 900;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+
+    line-height: 1;
+}
+
+
+/* =========================================
+   SPECIFICATIONS
+========================================= */
+
+.spec-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.spec-card {
+    position: relative;
+
+    min-height: 190px;
+
+    padding: 35px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    transition: background 0.3s ease;
+}
+
+.spec-card:hover {
+    background: #0d0d0d;
+}
+
+.spec-number {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: #e10600;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.spec-card h3 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 55px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -1px;
+}
+
+.spec-card p {
+    margin-top: 8px;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   ENGINEERING
+========================================= */
+
+.engineering {
+    display: grid;
+
+    grid-template-columns: 0.7fr 1.3fr;
+
+    gap: 100px;
+
+    padding-top: 150px;
+}
+
+.engineering-title h3 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: clamp(60px, 7vw, 100px);
+
+    line-height: 0.82;
+
+    font-weight: 900;
+}
+
+.engineering-title h3 span {
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+
+/* Engineering list */
+
+.engineering-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.engineering-item {
+    display: grid;
+
+    grid-template-columns: 60px 1fr;
+
+    gap: 25px;
+
+    padding: 30px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+    transition: padding 0.3s ease;
+}
+
+.engineering-item:hover {
+    padding-left: 15px;
+}
+
+.engineering-icon {
+    color: #e10600;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+.engineering-item h4 {
+    margin-bottom: 10px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+.engineering-item p {
+    max-width: 500px;
+
+    color: rgba(255, 255, 255, 0.5);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   MACHINE CTA
+========================================= */
+
+.machine-cta {
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 70px;
+}
+
+.machine-button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px 25px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    transition: all 0.3s ease;
+}
+
+.machine-button span {
+    font-size: 17px;
+}
+
+.machine-button:hover {
+    background: #e10600;
+
+    border-color: #e10600;
+
+    transform: translateY(-3px);
+}/* =========================================
+   MACHINE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .machine {
+        padding: 100px 6% 90px;
+    }
+
+    .machine-header {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .machine-visual {
+        height: 450px;
+    }
+
+    .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .engineering {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+
+        padding-top: 100px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .machine {
+        padding: 80px 6% 70px;
+    }
+
+    .machine-header h2 {
+        font-size: 65px;
+    }
+
+    .machine-intro {
+        font-size: 12px;
+    }
+
+    .machine-visual {
+        height: 350px;
+    }
+
+    .machine-model {
+        left: 20px;
+        bottom: 20px;
+
+        font-size: 42px;
+    }
+
+    .machine-number {
+        right: 20px;
+        top: 15px;
+
+        font-size: 90px;
+    }
+
+    .spec-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .spec-card {
+        min-height: 150px;
+
+        padding: 22px;
+    }
+
+    .spec-card h3 {
+        font-size: 40px;
+    }
+
+    .engineering {
+        padding-top: 80px;
+    }
+
+    .engineering-title h3 {
+        font-size: 65px;
+    }
+
+    .engineering-item {
+        grid-template-columns: 40px 1fr;
+
+        gap: 15px;
+    }
+
+    .machine-cta {
+        justify-content: flex-start;
+    }
+
+}/* =========================================
+   DRIVERS
+========================================= */
+
+.drivers {
+    position: relative;
+
+    padding: 150px 7% 120px;
+
+    background: #080808;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   DRIVERS HEADER
+========================================= */
+
+.drivers-header {
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 80px;
+
+    align-items: end;
+
+    margin-bottom: 70px;
+}
+
+.drivers-header h2 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: clamp(70px, 8vw, 125px);
+
+    line-height: 0.8;
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+}
+
+.drivers-header h2 span {
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+.drivers-intro {
+    max-width: 390px;
+
+    color: rgba(255, 255, 255, 0.5);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   DRIVER GRID
+========================================= */
+
+.drivers-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================================
+   DRIVER CARD
+========================================= */
+
+.driver-card {
+    position: relative;
+
+    background: #0d0d0d;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.driver-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* =========================================
+   DRIVER IMAGE
+========================================= */
+
+.driver-image {
+    position: relative;
+
+    height: 650px;
+
+    overflow: hidden;
+}
+
+.driver-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    filter: grayscale(20%);
+
+    transition:
+        transform 0.7s ease,
+        filter 0.7s ease;
+}
+
+.driver-card:hover .driver-image img {
+    transform: scale(1.05);
+
+    filter: grayscale(0%);
+}
+
+
+/* Image overlay */
+
+.driver-image-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.15) 55%,
+            rgba(0, 0, 0, 0.2) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   DRIVER NUMBER
+========================================= */
+
+.driver-number {
+    position: absolute;
+
+    top: 25px;
+    right: 30px;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 130px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+
+    transition:
+        color 0.4s ease,
+        -webkit-text-stroke 0.4s ease;
+}
+
+.driver-card:hover .driver-number {
+    color: rgba(225, 6, 0, 0.85);
+
+    -webkit-text-stroke: 1px #e10600;
+}
+
+
+/* =========================================
+   DRIVER COUNTRY
+========================================= */
+
+.driver-country {
+    position: absolute;
+
+    left: 25px;
+    top: 30px;
+
+    padding-left: 12px;
+
+    border-left: 2px solid #e10600;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* =========================================
+   DRIVER INFO
+========================================= */
+
+.driver-info {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    padding: 30px;
+}
+
+.driver-role {
+    margin-bottom: 10px;
+
+    color: #e10600;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.driver-info h3 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 55px;
+
+    line-height: 0.8;
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+}
+
+.driver-info h3 span {
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+
+/* Driver arrow */
+
+.driver-arrow {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    font-size: 18px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.driver-card:hover .driver-arrow {
+    background: #e10600;
+
+    border-color: #e10600;
+
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   DRIVER STATS
+========================================= */
+
+.driver-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.driver-stats div {
+    padding: 20px 25px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.driver-stats div:last-child {
+    border-right: none;
+}
+
+.driver-stats strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 28px;
+
+    font-weight: 700;
+}
+
+.driver-stats span {
+    color: rgba(255, 255, 255, 0.4);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   DRIVERS FOOTER
+========================================= */
+
+.drivers-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 35px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: rgba(255, 255, 255, 0.3);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}/* =========================================
+   DRIVERS RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .drivers {
+        padding: 100px 6% 90px;
+    }
+
+    .drivers-header {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .drivers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-image {
+        height: 600px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .drivers {
+        padding: 80px 6% 70px;
+    }
+
+    .drivers-header h2 {
+        font-size: 70px;
+    }
+
+    .driver-image {
+        height: 480px;
+    }
+
+    .driver-number {
+        font-size: 90px;
+
+        right: 20px;
+    }
+
+    .driver-country {
+        left: 20px;
+        top: 20px;
+    }
+
+    .driver-info {
+        padding: 22px;
+    }
+
+    .driver-info h3 {
+        font-size: 45px;
+    }
+
+    .driver-stats div {
+        padding: 18px 15px;
+    }
+
+    .driver-stats strong {
+        font-size: 24px;
+    }
+
+    .drivers-footer {
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+}
+/* =========================================
+   RACE CALENDAR
+========================================= */
+
+.races {
+    position: relative;
+
+    padding: 150px 7% 120px;
+
+    background: #050505;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   RACES HEADER
+========================================= */
+
+.races-header {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin-bottom: 80px;
+}
+
+.races-header h2 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: clamp(70px, 8vw, 125px);
+
+    line-height: 0.8;
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+}
+
+.races-header h2 span {
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+
+/* Season indicator */
+
+.races-season {
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 20px;
+
+    padding-bottom: 5px;
+}
+
+.races-season span {
+    color: rgba(255, 255, 255, 0.35);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.races-season strong {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 42px;
+
+    line-height: 1;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   RACE LIST
+========================================= */
+
+.race-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================
+   RACE ITEM
+========================================= */
+
+.race-item {
+    display: grid;
+
+    grid-template-columns: 100px 1.6fr 1fr 100px 120px;
+
+    align-items: center;
+
+    min-height: 145px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    transition:
+        background 0.35s ease,
+        padding 0.35s ease;
+}
+
+.race-item:hover {
+    padding-left: 15px;
+
+    background: #0b0b0b;
+}
+
+
+/* =========================================
+   ROUND
+========================================= */
+
+.race-round {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.race-round span {
+    color: rgba(255, 255, 255, 0.3);
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.race-round strong {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 38px;
+
+    line-height: 1;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   LOCATION
+========================================= */
+
+.race-location h3 {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 38px;
+
+    line-height: 0.85;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.race-location h3 span {
+    color: transparent;
+
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7);
+}
+
+.race-location p {
+    margin-top: 12px;
+
+    color: rgba(255, 255, 255, 0.35);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   NEXT RACE LABEL
+========================================= */
+
+.next-label {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    padding: 5px 9px;
+
+    background: #e10600;
+
+    color: #ffffff;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   CIRCUIT
+========================================= */
+
+.race-circuit {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    color: rgba(255, 255, 255, 0.6);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+.race-circuit span {
+    color: rgba(255, 255, 255, 0.25);
+
+    font-size: 7px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+.race-date {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 2px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+
+    padding-left: 25px;
+}
+
+.race-date span {
+    color: rgba(255, 255, 255, 0.4);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.race-date strong {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 42px;
+
+    line-height: 1;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.race-status {
+    justify-self: end;
+
+    color: rgba(255, 255, 255, 0.3);
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.race-status.upcoming {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================
+   NEXT RACE
+========================================= */
+
+.race-item.next-race {
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(225, 6, 0, 0.09),
+            transparent 60%
+        );
+
+    border-top: 1px solid rgba(225, 6, 0, 0.5);
+
+    border-bottom: 1px solid rgba(225, 6, 0, 0.5);
+}
+
+.race-item.next-race:hover {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(225, 6, 0, 0.14),
+            transparent 70%
+        );
+}
+
+.next-race .race-round strong {
+    color: #e10600;
+}
+
+.next-race .race-date strong {
+    color: #e10600;
+}
+
+
+/* =========================================
+   RACE FOOTER
+========================================= */
+
+.races-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 45px;
+}
+
+.calendar-note {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.calendar-note p {
+    color: rgba(255, 255, 255, 0.35);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #e10600;
+
+    box-shadow: 0 0 12px #e10600;
+
+    animation: pulse 1.8s infinite;
+}
+
+
+/* Calendar button */
+
+.calendar-button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px 23px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    transition: all 0.3s ease;
+}
+
+.calendar-button span {
+    font-size: 16px;
+}
+
+.calendar-button:hover {
+    background: #e10600;
+
+    border-color: #e10600;
+
+    transform: translateY(-3px);
+}
+/* =========================================
+   RACE CALENDAR RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .races {
+        padding: 100px 6% 90px;
+    }
+
+    .race-item {
+        grid-template-columns:
+            70px
+            1.5fr
+            0.8fr
+            80px
+            90px;
+    }
+
+    .race-location h3 {
+        font-size: 30px;
+    }
+
+    .race-date strong {
+        font-size: 34px;
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .races {
+        padding: 80px 6% 70px;
+    }
+
+    .races-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 30px;
+
+        margin-bottom: 55px;
+    }
+
+    .races-header h2 {
+        font-size: 75px;
+    }
+
+    .race-item {
+        grid-template-columns:
+            55px
+            1fr
+            70px;
+
+        gap: 15px;
+
+        padding: 25px 0;
+
+        min-height: 130px;
+    }
+
+    .race-item:hover {
+        padding-left: 8px;
+    }
+
+    .race-round strong {
+        font-size: 30px;
+    }
+
+    .race-location h3 {
+        font-size: 28px;
+    }
+
+    .race-circuit {
+        display: none;
+    }
+
+    .race-date {
+        padding-left: 15px;
+    }
+
+    .race-date strong {
+        font-size: 34px;
+    }
+
+    .race-status {
+        display: none;
+    }
+
+    .races-footer {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .races-header h2 {
+        font-size: 65px;
+    }
+
+    .races-season strong {
+        font-size: 35px;
+    }
+
+    .race-item {
+        grid-template-columns: 45px 1fr 60px;
+    }
+
+    .race-location h3 {
+        font-size: 23px;
+    }
+
+    .race-location p {
+        font-size: 7px;
+    }
+
+    .race-date {
+        padding-left: 10px;
+    }
+
+    .race-date strong {
+        font-size: 30px;
+    }
+
+    .next-label {
+        font-size: 6px;
+    }
+
+}
